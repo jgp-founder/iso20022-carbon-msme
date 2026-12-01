@@ -1,0 +1,10 @@
+case,method,n_utilities,reference_rate_php_per_kwh,mape_pct,mean_signed_error_pct
+"residential payers, residential references",A,77,13.2517,17.23,-15.17
+"residential payers, residential references",B,77,13.2517,12.22,-0.0
+"residential payers, residential references",C,77,13.2517,2.5,0.0
+"commercial payers, commercial references",A,77,12.3382,18.21,-17.11
+"commercial payers, commercial references",B,77,12.3382,12.95,0.0
+"commercial payers, commercial references",C,77,12.3382,2.5,0.0
+"commercial payers, residential references",A,77,13.2517,21.26,-21.02
+"commercial payers, residential references",B,77,13.2517,13.5,-6.89
+"commercial payers, residential references",C,77,13.2517,7.98,-6.94

@@ -1,0 +1,17 @@
+sector,variant,n_utility_state_records,mean_rate_usd_per_kwh,p10_rate,median_rate,p90_rate,within_utility_w,methodB_mape_pct,mean_signed_error_pct
+residential,"base: equal utility weight, national mean",1506,0.1491,0.109,0.1402,0.197,0.05,20.23,0.0
+residential,no within-utility spread,1506,0.1491,0.109,0.1402,0.197,0.0,20.08,0.0
+residential,trim 1st-99th percentile,1474,0.1477,0.1102,0.1402,0.1919,0.05,18.33,-0.0
+residential,"utilities with at least 1,000 MWh",1432,0.1482,0.1094,0.1398,0.1913,0.05,19.29,0.0
+residential,including Alaska and Hawaii,1527,0.1516,0.1092,0.1404,0.1992,0.05,21.75,-0.0
+residential,"customer weight, unweighted mean",1506,0.1786,0.109,0.1402,0.197,0.05,29.41,19.76
+residential,"customer weight, weighted mean",1506,0.1786,0.109,0.1402,0.197,0.05,25.75,0.0
+residential,"equal utility weight, state mean",1506,0.1491,0.109,0.1402,0.197,0.05,14.23,-0.0
+commercial,"base: equal utility weight, national mean",1427,0.1282,0.0851,0.1246,0.1716,0.05,22.53,0.0
+commercial,no within-utility spread,1427,0.1282,0.0851,0.1246,0.1716,0.0,22.37,0.0
+commercial,trim 1st-99th percentile,1397,0.1267,0.087,0.1246,0.1691,0.05,20.37,-0.0
+commercial,"utilities with at least 1,000 MWh",1375,0.1272,0.086,0.1246,0.1693,0.05,21.71,-0.0
+commercial,including Alaska and Hawaii,1446,0.1303,0.0858,0.1248,0.1755,0.05,23.74,0.0
+commercial,"customer weight, unweighted mean",1427,0.1442,0.0851,0.1246,0.1716,0.05,28.68,12.48
+commercial,"customer weight, weighted mean",1427,0.1442,0.0851,0.1246,0.1716,0.05,27.32,-0.0
+commercial,"equal utility weight, state mean",1427,0.1282,0.0851,0.1246,0.1716,0.05,18.89,-0.0
