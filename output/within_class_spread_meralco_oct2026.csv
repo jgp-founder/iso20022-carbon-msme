@@ -1,0 +1,4 @@
+class_and_grid,n_points,class_median_rate_php_per_kwh,mape_c_pct,equivalent_uniform_w_pct,p5_error_pct,p95_error_pct
+"GS-A, 200-500 kWh",61,15.619,1.87,3.7,-2.0,3.6
+"GS-B, 5-40 kW, 20-50% load",2440,14.818,4.44,8.9,-5.3,11.7
+"GP medium secondary, 40-200 kW, 20-50% load",2440,15.244,4.3,8.6,-5.0,11.5

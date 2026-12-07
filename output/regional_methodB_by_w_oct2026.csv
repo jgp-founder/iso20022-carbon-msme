@@ -1,0 +1,13 @@
+case,within_utility_w_pct,mape_B_national,mape_B_regional,mape_C
+"residential, 101 utilities",0,12.16,6.94,0.0
+"residential, 101 utilities",5,12.31,7.47,2.5
+"residential, 101 utilities",10,12.87,8.71,5.0
+"residential, 101 utilities",15,13.89,10.4,7.5
+"residential, 77 utilities with both rates",0,12.09,6.0,0.0
+"residential, 77 utilities with both rates",5,12.22,6.66,2.5
+"residential, 77 utilities with both rates",10,12.76,8.03,5.0
+"residential, 77 utilities with both rates",15,13.77,9.83,7.5
+"commercial, 77 utilities",0,12.81,7.95,0.0
+"commercial, 77 utilities",5,12.95,8.34,2.5
+"commercial, 77 utilities",10,13.49,9.5,5.0
+"commercial, 77 utilities",15,14.42,11.08,7.5

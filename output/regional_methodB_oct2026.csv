@@ -1,0 +1,13 @@
+case,reference,n_utilities,n_regions,utilities_alone_in_region,mape_pct,mean_signed_error_pct
+"residential, 101 utilities",B national mean,101,17,1,12.31,0.0
+"residential, 101 utilities",B island mean,101,17,1,8.41,0.0
+"residential, 101 utilities",B regional mean,101,17,1,7.47,0.0
+"residential, 101 utilities",C own utility rate,101,17,1,2.5,0.0
+"residential, 77 utilities with both rates",B national mean,77,17,1,12.22,-0.0
+"residential, 77 utilities with both rates",B island mean,77,17,1,8.03,0.0
+"residential, 77 utilities with both rates",B regional mean,77,17,1,6.66,0.0
+"residential, 77 utilities with both rates",C own utility rate,77,17,1,2.5,0.0
+"commercial, 77 utilities",B national mean,77,17,1,12.95,0.0
+"commercial, 77 utilities",B island mean,77,17,1,9.41,0.0
+"commercial, 77 utilities",B regional mean,77,17,1,8.34,0.0
+"commercial, 77 utilities",C own utility rate,77,17,1,2.5,0.0

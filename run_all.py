@@ -43,12 +43,14 @@ def main() -> None:
     steps: list[tuple[str, Path]] = [
         ("run_analysis.py", ROOT),
         ("business_tariffs/table7.py", ROOT / "business_tariffs"),
+        ("business_tariffs/within_class_spread.py", ROOT),
     ]
     if ICSC_XLSX.exists():
         steps.extend([
             ("data/icsc_rate_checks.py", ROOT),
             ("data/ddp_weighting.py", ROOT),
             ("data/commercial_basecase.py", ROOT),
+            ("data/regional_methodB.py", ROOT),
         ])
     else:
         print("Note: local ICSC workbook not present in data/icsc_rates/; skipping ICSC rate checks.")
