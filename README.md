@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1465087918.svg)](https://doi.org/10.5281/zenodo.24411217)
 
-Code and data for the journal manuscript *ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates* (version v1.5.0). Version v1.4.0 accompanied the first draft prepared for this journal, and version v1.3.0 accompanied an earlier version of the manuscript (Zenodo preprint https://doi.org/10.5281/zenodo.24535399, titled *Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?*). Versions v1.0.0 and v1.1.0 accompany an earlier working-paper draft (*Can ISO 20022 Payment Metadata Improve Borrower-Level Carbon Estimates? A Field Mapping and Scenario Analysis of MSME Payments on Philippine Retail Payment Rails*).
+Code and data for the journal manuscript *ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates* (version v1.6.0, which adds method B-reg to the coverage scenarios and Figure 1). Versions v1.4.0 and v1.5.0 were earlier drafts for this journal; v1.4.0 accompanied the first draft prepared for this journal, and version v1.3.0 accompanied an earlier version of the manuscript (Zenodo preprint https://doi.org/10.5281/zenodo.24535399, titled *Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?*). Versions v1.0.0 and v1.1.0 accompany an earlier working-paper draft (*Can ISO 20022 Payment Metadata Improve Borrower-Level Carbon Estimates? A Field Mapping and Scenario Analysis of MSME Payments on Philippine Retail Payment Rails*).
 
 ## Files
 - `params.json` — every input, with its source or marked ASSUMPTION
@@ -21,11 +21,12 @@ Code and data for the journal manuscript *ISO 20022 payment metadata and borrowe
 - `output/miscoding.csv` — full-coverage errors when 5%, 10% or 20% of electricity and fuel payments carry a wrong purpose code (swapped between ELEC and FUEL, or a non-energy code), for methods B, C and C2
 - `output/fuel_by_area.csv` — fuel error (method B) by DOE monitoring area, with the national average price and with each area's own average price
 - `output/fig_error_vs_coverage.png` — main figure (`.pdf` and `.eps` vector copies for journal submission)
-- `business_tariffs/` — Section 4.6 case study: `meralco_bill.py` (bill model from Meralco's October 2026 Summary Schedule of Rates) and `table7.py`, which reproduces Table 7 (ALECO, VECO and Davao Light class rates, and Meralco business classes; VECO and Davao Light values are transcribed in `data/` because their pages could not be archived) into `table7_business_tariffs.csv`. Run it from inside that folder: `cd business_tariffs` then `python table7.py`.
+- `business_tariffs/` — Section 3.6 case study: `meralco_bill.py` (bill model from Meralco's October 2026 Summary Schedule of Rates) and `table7.py`, which reproduces Table 4 (ALECO, VECO and Davao Light class rates, and Meralco business classes; VECO and Davao Light values are transcribed in `data/` because their pages could not be archived) into `table7_business_tariffs.csv`. Run it from inside that folder: `cd business_tariffs` then `python table7.py`.
 - `data/icsc_rate_checks.py` — real-rate checks from ICSC's master file of rates per customer class, per distribution utility (2018–2026; downloaded from ICSC PRESYO-PH and kept locally in `data/icsc_rates/`, not redistributed). Writes `output/icsc_methodB_by_month_2026.csv` (Method B's expected electricity error for each month, January–October 2026, using the same analytical formula) and `output/icsc_commercial_vs_residential_oct2026.csv` (commercial-to-residential rate ratio for each on-grid utility, October 2026). The file's October 2026 on-grid residential rates are identical to `data/presyo_oct2026_residential.csv`.
 - `data/ddp_customers_2022.csv` — 2022 captive customers (total, residential, commercial) for each of the 101 on-grid utilities, from the DOE 2023–2032 Distribution Development Plan; matching notes and source in `data/ddp_customers_SOURCE.txt`. `data/ddp_weighting.py` uses them to compute Method B's expected electricity error with utilities weighted by customers, written to `output/weighted_methodB.csv`.
 - `data/commercial_basecase.py` — added in v1.4.0. Electricity error for the 77 on-grid utilities that report both residential and commercial rates, for matched and mismatched rate classes (needs the local ICSC workbook). Writes `output/commercial_basecase_oct2026.csv`
 - `data/us_eia861_check.py` — added in v1.4.0. Method B's electricity error for US utilities from Form EIA-861 (2025 final data, released 7 October 2026), as a second setting. Annual average revenue per kWh is used in place of a tariff, and Method C is not evaluated. Download `f8612025.zip` from https://www.eia.gov/electricity/data/eia861/, extract `Sales_Ult_Cust_2025.xlsx` (zip SHA-256 f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396), place it in `data/eia861/` (not redistributed), then run `python data/us_eia861_check.py data/eia861/Sales_Ult_Cust_2025.xlsx`. Writes `output/us_eia861_methodB_2025.csv`
+- `data/du_region.csv` — region of each of the 101 on-grid utilities, used by `run_analysis.py` for method B-reg (purpose code plus the payer's region). Built by `data/du_region.py` from the local ICSC workbook
 - `data/regional_methodB.py` — added in v1.5.0. Method B priced at the payer's regional or island mean rate instead of the national mean, for the 101 on-grid utilities and the 77 with both rate classes, at within-utility spreads of 0, 5, 10 and 15% (needs the local ICSC workbook). Writes `output/regional_methodB_oct2026.csv` and `output/regional_methodB_by_w_oct2026.csv`
 - `business_tariffs/within_class_spread.py` — added in v1.5.0. Spread of Meralco effective rates around the class median rate (general service A, general service B, general power medium secondary), the empirical counterpart to the assumed within-utility spread. Writes `output/within_class_spread_meralco_oct2026.csv`
 - `output/sample_pacs008.xml` — five example messages
@@ -46,6 +47,7 @@ On Windows, keep the folder path short (for example `D:\iso20022-carbon`). If th
 Methods compared (estimators see only message fields plus public averages, never the true tariff, fuel type or quantity):
 - **A** spend-only, category-blind: amount × one blended kg CO2/PHP factor
 - **B** purpose code known: amount × category factor (DOE grid factor ÷ unweighted mean of the utility rates, ₱13.28/kWh; fuel CO2 factor ÷ average pump price)
+- **B-reg** purpose code + payer region: electricity amount ÷ mean utility rate of the payer's region × grid factor; fuel as B
 - **C** purpose code + creditor ID: electricity amount ÷ that utility's published tariff × grid factor
 - **C2** creditor ID only (added in v1.1.0): as C, but applied to every payment whose creditor ID resolves to a utility in the registry, with or without a purpose code
 
@@ -59,6 +61,8 @@ All prices are for October 2026: residential rates of the 101 on-grid distributi
 | Electricity | 17.4 | 12.3 | 2.5 |
 | Fuel | 64.1 | 5.8 | 5.8 |
 | All | 36.1 | 9.7 | 3.8 |
+
+Method B-reg (purpose code plus the payer's region, p = 100%) gives 7.5% for electricity, 5.8% for fuel and 6.8% for all payments.
 
 Method A misstates category totals (electricity −15.1%, fuel +63.4% at p = 100%); these errors offset in the combined portfolio (+0.8%) under the assumed mix. Methods B and C are within 0.2% of each category's true total at full coverage. Knowing a fuel station's DOE area barely helps (fuel error 5.8% → 5.7%). Excluding the two flagged outlier prices (`fuel.exclude_flagged`) gives 5.7%, because prices vary more within areas than between them.
 
@@ -86,9 +90,9 @@ John Goyena Pardiñas, independent researcher · ORCID [0009-0004-1092-671X](htt
 ## How to cite
 If you use this code, data or outputs, please cite:
 
-Pardiñas, J. G. (2026). *iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'* (Version v1.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24411217
+Pardiñas, J. G. (2026). *iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'* (Version v1.6.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24411217
 
-Version v1.5.0, used in the current manuscript, is https://doi.org/10.5281/zenodo.24914538. Version v1.4.0 is https://doi.org/10.5281/zenodo.24913902. Version v1.3.0 is https://doi.org/10.5281/zenodo.24507246. Version v1.2.0 is https://doi.org/10.5281/zenodo.24504021. Version v1.1.0, used in the earlier working-paper draft, is https://doi.org/10.5281/zenodo.24412491, and version 1.0.0 is https://doi.org/10.5281/zenodo.24411218. The DOI https://doi.org/10.5281/zenodo.24411217 covers all versions and resolves to the latest.
+Version v1.5.0 is https://doi.org/10.5281/zenodo.24914538. Version v1.4.0 is https://doi.org/10.5281/zenodo.24913902. Version v1.3.0 is https://doi.org/10.5281/zenodo.24507246. Version v1.2.0 is https://doi.org/10.5281/zenodo.24504021. Version v1.1.0, used in the earlier working-paper draft, is https://doi.org/10.5281/zenodo.24412491, and version 1.0.0 is https://doi.org/10.5281/zenodo.24411218. The DOI https://doi.org/10.5281/zenodo.24411217 covers all versions and resolves to the latest.
 
 GitHub's "Cite this repository" button gives the same citation in APA and BibTeX (from `CITATION.cff`).
 

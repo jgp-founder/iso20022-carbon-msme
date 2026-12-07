@@ -6,7 +6,7 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
      30-seed & structural robustness checks, closed-form analytical verification,
      borrower-year & PCAF portfolio attribution checks, purpose-code miscoding, and
      DOE regional fuel-price decomposition (run_analysis.py)
-  2. Section 4.6 business-tariff case study across ALECO, VECO, Davao Light, and
+  2. Section 3.6 business-tariff case study across ALECO, VECO, Davao Light, and
      Meralco rate schedules (business_tariffs/table7.py)
   3. Real-rate monthly & commercial/residential checks (data/icsc_rate_checks.py) and
      2022 DOE Distribution Development Plan customer-weighted Method B check
@@ -47,6 +47,7 @@ def main() -> None:
     ]
     if ICSC_XLSX.exists():
         steps.extend([
+            ("data/du_region.py", ROOT),
             ("data/icsc_rate_checks.py", ROOT),
             ("data/ddp_weighting.py", ROOT),
             ("data/commercial_basecase.py", ROOT),

@@ -1,0 +1,29 @@
+{
+  "title": "iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'",
+  "upload_type": "software",
+  "version": "1.6.0",
+  "license": "MIT",
+  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.6.0 adds method B-reg (purpose code plus the payer's region) to the coverage scenarios and Figure 1.",
+  "creators": [
+    {
+      "name": "Pardiñas, John Goyena",
+      "orcid": "0009-0004-1092-671X"
+    }
+  ],
+  "keywords": [
+    "ISO 20022",
+    "pacs.008",
+    "carbon accounting",
+    "PCAF",
+    "financed emissions",
+    "MSME",
+    "Philippines"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jgp-founder/iso20022-carbon-msme",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

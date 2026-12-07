@@ -1,4 +1,4 @@
-"""Reproduce Table 7 (Section 4.6): business tariffs at ALECO, VECO, Davao Light and Meralco, October 2026.
+"""Reproduce Table 4 (Section 3.6): business tariffs at ALECO, VECO, Davao Light and Meralco, October 2026.
 Davao Light: published totals per class (data/davaolight_rates_oct2026.csv).
 VECO: average monthly rates per class (data/veco_average_monthly_rate_oct2026.csv).
 ALECO: published total rates per class (ALECO, 2026a; archived rates page).

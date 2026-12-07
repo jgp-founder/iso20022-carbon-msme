@@ -310,6 +310,15 @@ def estimate_creditor_only(msgs, avg, registry, codes):
     return np.where(has_t, msgs["amount_php"].to_numpy() / tariff.to_numpy() * avg["ef_grid"], est)
 
 
+def regional_rates(P):
+    """Mean utility rate of each utility's region, for method B-reg (the bank knows the
+    payer's address). Regions from data/du_region.csv; own utility included."""
+    ids, rates = du_table(P)
+    region = pd.read_csv(os.path.join(HERE, "data", "du_region.csv")).set_index("code")["region"]
+    t = pd.DataFrame({"rate": rates, "region": region.loc[ids].to_numpy()}, index=ids)
+    return t.groupby("region")["rate"].transform("mean").to_dict()
+
+
 # --------------------------------------------------------------------------
 # 4. Scenario loop
 # --------------------------------------------------------------------------
@@ -328,6 +337,8 @@ def main():
     codes = P["iso_codes"]
     avg = public_averages(P)
     n = len(world)
+    # Payer location is bank-held data, not a message field (NaN for fuel stations)
+    payer_ref = world["creditor_id"].map(regional_rates(P)).to_numpy()
 
     # Fixed random draws so scenarios are nested (same messages gain metadata)
     u_purp = rng.random(n)
@@ -353,12 +364,16 @@ def main():
             est_B = estimate(msgs, avg, registry, codes, use_creditor=False)
             est_C = estimate(msgs, avg, registry, codes, use_creditor=True)
             est_Cr = estimate_creditor_only(msgs, avg, registry, codes)
+            coded_elec = (msgs["purpose_code"] == codes["electricity"]).to_numpy()
+            est_Br = np.where(coded_elec,
+                              msgs["amount_php"].to_numpy() / payer_ref * avg["ef_grid"], est_B)
             for cat in ["all", "electricity", "fuel"]:
                 m = np.ones(n, bool) if cat == "all" else (world["category"] == cat).to_numpy()
                 t = world["true_kgco2"].to_numpy()[m]
                 for name, est in [("A_spend_only", est_A), ("B_purpose_code", est_B),
                                   ("C_code_plus_creditor", est_C),
-                                  ("C2_creditor_only", est_Cr)]:
+                                  ("C2_creditor_only", est_Cr),
+                                  ("Breg_code_plus_region", est_Br)]:
                     te, mape = metrics(t, est[m])
                     mpe = np.mean((est[m] - t) / t) * 100   # mean signed error (bias)
                     results.append({"p": p, "q": q, "category": cat, "method": name,
@@ -396,9 +411,9 @@ def main():
     fuel_by_area(P)
 
 
-def plot(res):
-    grey, blue, green = "#808080", "#2e75b6", "#3a9a3a"
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+def plot(res, figsize=(11, 4.2), dpi=200, stem=os.path.join(OUT, "fig_error_vs_coverage")):
+    grey, blue, green, orange = "#808080", "#2e75b6", "#3a9a3a", "#d9730d"
+    fig, axes = plt.subplots(1, 2, figsize=figsize, sharey=True)
     for ax, cat in zip(axes, ["electricity", "fuel"]):
         d = res[(res.category == cat)]
         a = d[(d.method == "A_spend_only") & (d.q == 0.0)]
@@ -408,9 +423,13 @@ def plot(res):
         b_label = "B: + purpose code" if cat == "electricity" else "B, C, and C2: + purpose code"
         ax.plot(b.p, b.mape_pct, color=blue, marker="o", lw=2, ms=7, label=b_label)
         if cat == "electricity":
+            r = d[(d.method == "Breg_code_plus_region") & (d.q == 0.0)]
+            ax.plot(r.p, r.mape_pct, color=orange, marker="^", lw=2, ms=6, zorder=4,
+                    label="B-reg: + payer region")
             for q, ls in [(0.5, "--"), (1.0, "-")]:
                 c = d[(d.method == "C_code_plus_creditor") & (d.q == q)]
-                ax.plot(c.p, c.mape_pct, color=green, ls=ls, marker="o", lw=2, ms=7,
+                ax.plot(c.p, c.mape_pct, color=green, ls=ls, marker="D", lw=2,
+                        ms=10 if q < 1 else 7, mfc="white" if q < 1 else green,
                         label=f"C: + creditor ID ($q$ = {q:.0%})")
         ax.set_title(cat.capitalize())
         ax.set_xlabel("Share of messages with a purpose code ($p$)")
@@ -422,10 +441,10 @@ def plot(res):
                   frameon=True, facecolor="white", edgecolor="none", framealpha=1)
     axes[0].set_ylabel("MAPE per payment (%)")
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_error_vs_coverage.png"), dpi=200)
+    fig.savefig(stem + ".png", dpi=dpi)
     # vector copies for journal submission (no rasterized text)
-    fig.savefig(os.path.join(OUT, "fig_error_vs_coverage.pdf"))
-    fig.savefig(os.path.join(OUT, "fig_error_vs_coverage.eps"))
+    fig.savefig(stem + ".pdf")
+    fig.savefig(stem + ".eps")
     plt.close(fig)
 
 
@@ -656,7 +675,7 @@ def fuel_by_area(P):
 def analytical(P, avg=None):
     """Expected per-payment MAPE (%) at full coverage, computed from the
     assumptions alone. Because estimate / true depends only on prices
-    (Section 4.4), each error is an average over the price distributions:
+    (Section 2.1), each error is an average over the price distributions:
       electricity, payer tariff T = T_u (1 + e), T_u one of the evenly spread
       utility rates, e ~ U(-w, w):
         A: |k_blind * T / EF_grid - 1|    B: |T / T_mid - 1|    C: |e|  (= w/2)
