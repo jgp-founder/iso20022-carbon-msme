@@ -1,8 +1,8 @@
-# Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates? — code and data
+# ISO 20022 payment metadata and borrower-level financed emissions — code and data
 
 [![DOI](https://zenodo.org/badge/1465087918.svg)](https://doi.org/10.5281/zenodo.24411217)
 
-Code and data for the journal manuscript *Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?* (version v1.3.0; Zenodo preprint https://doi.org/10.5281/zenodo.24535399). Versions v1.0.0 and v1.1.0 accompany an earlier working-paper draft (*Can ISO 20022 Payment Metadata Improve Borrower-Level Carbon Estimates? A Field Mapping and Scenario Analysis of MSME Payments on Philippine Retail Payment Rails*).
+Code and data for the journal manuscript *ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates* (version v1.4.0). Version v1.3.0 accompanied an earlier version of the manuscript (Zenodo preprint https://doi.org/10.5281/zenodo.24535399, titled *Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?*). Versions v1.0.0 and v1.1.0 accompany an earlier working-paper draft (*Can ISO 20022 Payment Metadata Improve Borrower-Level Carbon Estimates? A Field Mapping and Scenario Analysis of MSME Payments on Philippine Retail Payment Rails*).
 
 ## Files
 - `params.json` — every input, with its source or marked ASSUMPTION
@@ -24,6 +24,8 @@ Code and data for the journal manuscript *Payment Rails as Climate Data Infrastr
 - `business_tariffs/` — Section 4.6 case study: `meralco_bill.py` (bill model from Meralco's October 2026 Summary Schedule of Rates) and `table7.py`, which reproduces Table 7 (ALECO, VECO and Davao Light class rates, and Meralco business classes; VECO and Davao Light values are transcribed in `data/` because their pages could not be archived) into `table7_business_tariffs.csv`. Run it from inside that folder: `cd business_tariffs` then `python table7.py`.
 - `data/icsc_rate_checks.py` — real-rate checks from ICSC's master file of rates per customer class, per distribution utility (2018–2026; downloaded from ICSC PRESYO-PH and kept locally in `data/icsc_rates/`, not redistributed). Writes `output/icsc_methodB_by_month_2026.csv` (Method B's expected electricity error for each month, January–October 2026, using the same analytical formula) and `output/icsc_commercial_vs_residential_oct2026.csv` (commercial-to-residential rate ratio for each on-grid utility, October 2026). The file's October 2026 on-grid residential rates are identical to `data/presyo_oct2026_residential.csv`.
 - `data/ddp_customers_2022.csv` — 2022 captive customers (total, residential, commercial) for each of the 101 on-grid utilities, from the DOE 2023–2032 Distribution Development Plan; matching notes and source in `data/ddp_customers_SOURCE.txt`. `data/ddp_weighting.py` uses them to compute Method B's expected electricity error with utilities weighted by customers, written to `output/weighted_methodB.csv`.
+- `data/commercial_basecase.py` — added in v1.4.0. Electricity error for the 77 on-grid utilities that report both residential and commercial rates, for matched and mismatched rate classes (needs the local ICSC workbook). Writes `output/commercial_basecase_oct2026.csv`
+- `data/us_eia861_check.py` — added in v1.4.0. Method B's electricity error for US utilities from Form EIA-861 (2025 final data, released 7 October 2026), as a second setting. Annual average revenue per kWh is used in place of a tariff, and Method C is not evaluated. Download `f8612025.zip` from https://www.eia.gov/electricity/data/eia861/, extract `Sales_Ult_Cust_2025.xlsx` (zip SHA-256 f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396), place it in `data/eia861/` (not redistributed), then run `python data/us_eia861_check.py data/eia861/Sales_Ult_Cust_2025.xlsx`. Writes `output/us_eia861_methodB_2025.csv`
 - `output/sample_pacs008.xml` — five example messages
 - `output/synthetic_world.csv` — the 10,000 synthetic payments with true quantities and emissions
 
@@ -32,7 +34,7 @@ Tested with Python 3.15 on Windows; package versions are pinned in `requirements
 ```
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt      # Windows (macOS/Linux: .venv/bin/python)
-.venv/Scripts/python run_analysis.py
+python run_all.py   # one command; steps whose local inputs are missing are skipped with a note
 ```
 Place your own copy of `pacs.008.001.08.xsd` (ISO 20022 message archive, Payments Clearing and Settlement V09) in this folder first; it is not redistributed here. Runs in about 20 seconds. The seed is fixed, so results are reproducible.
 
@@ -82,9 +84,9 @@ John Goyena Pardiñas, independent researcher · ORCID [0009-0004-1092-671X](htt
 ## How to cite
 If you use this code, data or outputs, please cite:
 
-Pardiñas, J. G. (2026). *iso20022-carbon-msme: Code and data for 'Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?'* (Version v1.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24411217
+Pardiñas, J. G. (2026). *iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'* (Version v1.4.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24411217
 
-Version v1.3.0, used in the journal manuscript, is https://doi.org/10.5281/zenodo.24507246. Version v1.2.0 is https://doi.org/10.5281/zenodo.24504021. Version v1.1.0, used in the earlier working-paper draft, is https://doi.org/10.5281/zenodo.24412491, and version 1.0.0 is https://doi.org/10.5281/zenodo.24411218. The DOI https://doi.org/10.5281/zenodo.24411217 covers all versions and resolves to the latest.
+Version v1.4.0 is the version used in the current manuscript; its version DOI is shown on the Zenodo record linked by the badge above. Version v1.3.0 is https://doi.org/10.5281/zenodo.24507246. Version v1.2.0 is https://doi.org/10.5281/zenodo.24504021. Version v1.1.0, used in the earlier working-paper draft, is https://doi.org/10.5281/zenodo.24412491, and version 1.0.0 is https://doi.org/10.5281/zenodo.24411218. The DOI https://doi.org/10.5281/zenodo.24411217 covers all versions and resolves to the latest.
 
 GitHub's "Cite this repository" button gives the same citation in APA and BibTeX (from `CITATION.cff`).
 

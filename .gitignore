@@ -10,6 +10,7 @@ schemas/
 # Raw third-party source files (local only; not redistributed)
 data/doe_fuel/
 data/icsc_rates/
+data/eia861/
 
 # Manuscript drafts, cover letter, and downloaded reference/guideline PDFs (local only)
 paper/

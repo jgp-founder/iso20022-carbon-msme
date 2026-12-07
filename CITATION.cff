@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this code, data or outputs, please cite them as below."
 type: software
-title: "iso20022-carbon-msme: Code and data for 'Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?'"
+title: "iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'"
 authors:
   - family-names: "Pardiñas"
     given-names: "John Goyena"
     email: "pardinasjohnjohn@gmail.com"
     orcid: "https://orcid.org/0009-0004-1092-671X"
-version: "1.3.0"
-date-released: "2026-11-25"
+version: "1.4.0"
+date-released: "2026-12-07"
 doi: "10.5281/zenodo.24411217"
 identifiers:
   - type: doi
@@ -16,7 +16,7 @@ identifiers:
     description: "All versions (resolves to the latest)"
   - type: doi
     value: "10.5281/zenodo.24507246"
-    description: "Version 1.3.0 (cite this for the journal manuscript)"
+    description: "Version 1.3.0 (earlier journal submission)"
   - type: doi
     value: "10.5281/zenodo.24504021"
     description: "Version 1.2.0"

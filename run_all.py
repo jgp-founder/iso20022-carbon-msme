@@ -12,6 +12,9 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
      2022 DOE Distribution Development Plan customer-weighted Method B check
      (data/ddp_weighting.py), executed automatically when the local-only ICSC master
      workbook is staged in data/icsc_rates/
+  4. Commercial-rate base case (data/commercial_basecase.py, needs the same ICSC
+     workbook) and the US EIA-861 second-setting check (data/us_eia861_check.py, needs
+     Sales_Ult_Cust_2025.xlsx staged in data/eia861/; see the README)
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ROOT_XSD = ROOT / "pacs.008.001.08.xsd"
 SCHEMA_XSD = ROOT / "schemas" / "pacs.008.001.08.xsd"
+EIA_XLSX = ROOT / "data" / "eia861" / "Sales_Ult_Cust_2025.xlsx"
 ICSC_XLSX = ROOT / "data" / "icsc_rates" / "Rates_per_Costumer_Class_Per_DU_Per_Region.xlsx"
 REF_ICSC_XLSX = (
     ROOT / "references" / "Utility Grid Master File" / "Rates per Costumer Class, Per DU, Per Region.xlsx"
@@ -44,13 +48,23 @@ def main() -> None:
         steps.extend([
             ("data/icsc_rate_checks.py", ROOT),
             ("data/ddp_weighting.py", ROOT),
+            ("data/commercial_basecase.py", ROOT),
         ])
     else:
         print("Note: local ICSC workbook not present in data/icsc_rates/; skipping ICSC rate checks.")
 
-    for rel, workdir in steps:
+    commands = [([sys.executable, str(ROOT / rel)], workdir, rel) for rel, workdir in steps]
+    if EIA_XLSX.exists():
+        commands.append((
+            [sys.executable, str(ROOT / "data/us_eia861_check.py"), str(EIA_XLSX)], ROOT,
+            "data/us_eia861_check.py",
+        ))
+    else:
+        print("Note: data/eia861/Sales_Ult_Cust_2025.xlsx not present; skipping the US EIA-861 check.")
+
+    for cmd, workdir, rel in commands:
         print(f"\n>>> Running {rel} ...")
-        subprocess.run([sys.executable, str(ROOT / rel)], check=True, cwd=workdir)
+        subprocess.run(cmd, check=True, cwd=workdir)
 
     print("\nAll Study Paper 1 checks, tables, XML validations, and figures verified!")
 
