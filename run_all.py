@@ -52,6 +52,7 @@ def main() -> None:
             ("data/ddp_weighting.py", ROOT),
             ("data/commercial_basecase.py", ROOT),
             ("data/regional_methodB.py", ROOT),
+            ("data/target_verdicts.py", ROOT),
         ])
     else:
         print("Note: local ICSC workbook not present in data/icsc_rates/; skipping ICSC rate checks.")

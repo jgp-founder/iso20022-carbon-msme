@@ -437,7 +437,7 @@ def plot(res, figsize=(11, 4.2), dpi=200, stem=os.path.join(OUT, "fig_error_vs_c
         ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
         ax.grid(color="#cccccc", lw=0.8)
         ax.set_axisbelow(True)
-        ax.legend(loc="upper right", bbox_to_anchor=(1, 1) if cat == "electricity" else (1, 0.92),
+        ax.legend(loc="upper right" if cat == "electricity" else "lower left",
                   frameon=True, facecolor="white", edgecolor="none", framealpha=1)
     axes[0].set_ylabel("MAPE per payment (%)")
     fig.tight_layout()
