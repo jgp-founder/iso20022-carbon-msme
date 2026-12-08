@@ -14,8 +14,7 @@ data/eia861/
 
 # Manuscript drafts, cover letter, and downloaded reference/guideline PDFs (local only)
 paper/
-references/*
-!references/README.md
+references/
 
 # OS and Office temporary files
 *.zip

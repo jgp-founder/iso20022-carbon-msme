@@ -1,9 +1,9 @@
 {
   "title": "iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'",
   "upload_type": "software",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "license": "MIT",
-  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.7.0 adds a test of how often the conversion rate reverses the verdict on a borrower's energy-reduction target, and narrows Figure 1.",
+  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.7.1 corrects repository notes. Code and results are unchanged from 1.7.0, which added a test of how often the conversion rate reverses the verdict on a borrower's energy-reduction target.",
   "creators": [
     {
       "name": "Pardiñas, John Goyena",

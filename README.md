@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1465087918.svg)](https://doi.org/10.5281/zenodo.24411217)
 
-Code and data for the journal manuscript *ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates* (version v1.7.0, which adds the energy-reduction target test). Versions v1.4.0, v1.5.0 and v1.6.0 were earlier drafts for this journal; v1.4.0 accompanied the first draft prepared for this journal, and version v1.3.0 accompanied an earlier version of the manuscript (Zenodo preprint https://doi.org/10.5281/zenodo.24535399, titled *Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?*). Versions v1.0.0 and v1.1.0 accompany an earlier working-paper draft (*Can ISO 20022 Payment Metadata Improve Borrower-Level Carbon Estimates? A Field Mapping and Scenario Analysis of MSME Payments on Philippine Retail Payment Rails*).
+Code and data for the journal manuscript *ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates* (version v1.7.1; code and results are those of v1.7.0, which added the energy-reduction target test). Versions v1.4.0, v1.5.0 and v1.6.0 accompanied intermediate drafts, and version v1.3.0 accompanied an earlier version of the manuscript (Zenodo preprint https://doi.org/10.5281/zenodo.24535399, titled *Payment Rails as Climate Data Infrastructure: Can ISO 20022 Metadata Improve Borrower-Level Financed-Emissions Estimates?*). Versions v1.0.0 and v1.1.0 accompany an earlier working-paper draft (*Can ISO 20022 Payment Metadata Improve Borrower-Level Carbon Estimates? A Field Mapping and Scenario Analysis of MSME Payments on Philippine Retail Payment Rails*).
 
 ## Files
 - `params.json` — every input, with its source or marked ASSUMPTION
@@ -91,9 +91,9 @@ John Goyena Pardiñas, independent researcher · ORCID [0009-0004-1092-671X](htt
 ## How to cite
 If you use this code, data or outputs, please cite:
 
-Pardiñas, J. G. (2026). *iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'* (Version v1.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24411217
+Pardiñas, J. G. (2026). *iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'* (Version v1.7.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24411217
 
-Version v1.7.0, used in the current manuscript, is https://doi.org/10.5281/zenodo.24962228. Version v1.6.0 is https://doi.org/10.5281/zenodo.24923300. Version v1.5.0 is https://doi.org/10.5281/zenodo.24914538. Version v1.4.0 is https://doi.org/10.5281/zenodo.24913902. Version v1.3.0 is https://doi.org/10.5281/zenodo.24507246. Version v1.2.0 is https://doi.org/10.5281/zenodo.24504021. Version v1.1.0, used in the earlier working-paper draft, is https://doi.org/10.5281/zenodo.24412491, and version 1.0.0 is https://doi.org/10.5281/zenodo.24411218. The DOI https://doi.org/10.5281/zenodo.24411217 covers all versions and resolves to the latest.
+Version v1.7.1 is used in the current manuscript. Version v1.7.0 is https://doi.org/10.5281/zenodo.24962228. Version v1.6.0 is https://doi.org/10.5281/zenodo.24923300. Version v1.5.0 is https://doi.org/10.5281/zenodo.24914538. Version v1.4.0 is https://doi.org/10.5281/zenodo.24913902. Version v1.3.0 is https://doi.org/10.5281/zenodo.24507246. Version v1.2.0 is https://doi.org/10.5281/zenodo.24504021. Version v1.1.0, used in the earlier working-paper draft, is https://doi.org/10.5281/zenodo.24412491, and version 1.0.0 is https://doi.org/10.5281/zenodo.24411218. The DOI https://doi.org/10.5281/zenodo.24411217 covers all versions and resolves to the latest.
 
 GitHub's "Cite this repository" button gives the same citation in APA and BibTeX (from `CITATION.cff`).
 
