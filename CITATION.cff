@@ -7,8 +7,8 @@ authors:
     given-names: "John Goyena"
     email: "pardinasjohnjohn@gmail.com"
     orcid: "https://orcid.org/0009-0004-1092-671X"
-version: "1.7.1"
-date-released: "2026-12-08"
+version: "1.8.0"
+date-released: "2026-12-09"
 doi: "10.5281/zenodo.24411217"
 identifiers:
   - type: doi
@@ -16,7 +16,7 @@ identifiers:
     description: "All versions (resolves to the latest)"
   - type: doi
     value: "10.5281/zenodo.24962783"
-    description: "Version 1.7.1 (cite this for the journal manuscript)"
+    description: "Version 1.7.1"
   - type: doi
     value: "10.5281/zenodo.24962228"
     description: "Version 1.7.0"

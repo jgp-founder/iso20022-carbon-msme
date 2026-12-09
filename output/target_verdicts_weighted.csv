@@ -1,0 +1,7 @@
+weighting,n_utilities,true_cut,true_verdict,reversed_national_w0_pct,reversed_regional_w0_pct,reversed_utility_w0_pct,reversed_national_w5_pct,reversed_regional_w5_pct,reversed_utility_w5_pct
+equal,101,20%,met,26.7,20.4,0.0,28.3,23.7,7.8
+equal,101,10%,missed,30.3,26.1,0.0,32.5,28.8,9.2
+total customers,101,20%,met,20.1,12.4,0.0,23.2,17.5,7.8
+total customers,101,10%,missed,19.5,15.0,0.0,25.9,20.5,9.2
+commercial customers,101,20%,met,17.9,10.4,0.0,21.4,15.9,7.8
+commercial customers,101,10%,missed,15.6,11.8,0.0,24.1,18.3,9.2

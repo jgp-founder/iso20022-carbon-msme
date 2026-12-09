@@ -9,6 +9,8 @@ utility included, as a registry built from the same table would do.
 Input (local only): data/icsc_rates/Rates_per_Costumer_Class_Per_DU_Per_Region.xlsx
 Outputs: output/regional_methodB_oct2026.csv (base spread from params.json)
         output/regional_methodB_by_w_oct2026.csv (spread w = 0, 5, 10 and 15%)
+        output/regional_methodB_weighted_oct2026.csv (101 utilities weighted by 2022 captive
+        customers from data/ddp_customers_2022.csv; reference means use the same weights)
 Usage: python data/regional_methodB.py
 """
 import csv, datetime as dt, json, pathlib
@@ -37,6 +39,34 @@ def load(ws):
 
 def mape(T_u, ref, eps):
     return 100 * np.mean(np.abs(T_u[:, None] * (1 + eps[None, :]) / ref[:, None] - 1))
+
+
+def customer_weighted(res):
+    """Same comparison with utilities weighted by customers, in both the average and the references."""
+    cu = {r["icsc_code"]: r for r in csv.DictReader(open(ROOT / "data" / "ddp_customers_2022.csv"))}
+    keys = list(cu)
+    reg = np.array([res[k][0] for k in keys]); T = np.array([res[k][2] for k in keys])
+    out = []
+    for name, col in (("total customers", "captive_customers_total_2022"),
+                      ("residential customers", "residential_2022"),
+                      ("commercial customers", "commercial_2022")):
+        W = np.array([float(cu[k][col]) for k in keys])
+        nat = np.full(len(T), (W * T).sum() / W.sum())
+        rg = np.array([(W * T)[reg == g].sum() / W[reg == g].sum() for g in reg])
+        alone = np.array([(reg == g).sum() == 1 for g in reg])
+        for wv in (0.0, 0.05, 0.10, 0.15):
+            e = np.linspace(-wv, wv, 2001)
+            vals = [100 * np.average(np.abs(T[:, None] * (1 + e[None, :]) / ref[:, None] - 1).mean(axis=1),
+                                     weights=W) for ref in (nat, rg, T)]
+            out.append([name, round(100 * wv)] + [round(float(v), 2) for v in vals]
+                       + [round(float(100 * W[alone].sum() / W.sum()), 1)])
+    with open(ROOT / "output" / "regional_methodB_weighted_oct2026.csv", "w", newline="") as f:
+        cw = csv.writer(f)
+        cw.writerow(["weighting", "within_utility_w_pct", "mape_B_national", "mape_B_regional", "mape_C",
+                     "share_in_single_utility_region_pct"])
+        cw.writerows(out)
+    for r in out:
+        print(*r, sep=" | ")
 
 
 def main():
@@ -83,6 +113,7 @@ def main():
         cw.writerows(grid)
     for r in grid:
         print(*r, sep=" | ")
+    customer_weighted(res)
 
 
 if __name__ == "__main__":

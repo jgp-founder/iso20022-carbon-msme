@@ -8,7 +8,10 @@ borrower-specific departure from the published rate, drawn independently in each
 uniform within +/-5% (probability by numerical integration).
 
 Input (local only): data/icsc_rates/Rates_per_Costumer_Class_Per_DU_Per_Region.xlsx
-Output: output/target_verdicts.csv
+Output: output/target_verdicts.csv (equal weight per utility and month pair, all on-grid utilities)
+        output/target_verdicts_weighted.csv (101 utilities with 2022 captive customer counts; each
+        utility's month pairs are averaged, then utilities are weighted equally or by customers,
+        and the national and regional means use the same weights)
 Usage: python data/target_verdicts.py
 """
 import csv, itertools, pathlib
@@ -22,6 +25,61 @@ TARGET, W = 0.15, 0.05
 def regions(ws):
     return {(r[0].strip(), r[1]): r[2] for r in ws.iter_rows(values_only=True)
             if r[0] and r[1] == "ONGRID"}
+
+
+def reversals(res, reg, weight):
+    """Shares of verdicts reversed when utilities and reference means carry the given weights."""
+    months = [(2026, m) for m in range(1, 11)]
+
+    def mean(m, g=None):
+        s = [(weight[k], v[m]) for k, v in res.items() if m in v and (g is None or reg[k] == g)]
+        return sum(a * b for a, b in s) / sum(a for a, _ in s) if s else None
+
+    nat = {m: mean(m) for m in months}
+    rmean = {(g, m): mean(m, g) for g in set(reg[k] for k in res) for m in months}
+    e = (np.arange(1000) + 0.5) / 1000 * 2 * W - W
+    dep = np.sort(((1 + e[None, :]) / (1 + e[:, None])).ravel())
+    out = []
+    for true_cut in (0.20, 0.10):
+        met = true_cut >= TARGET
+        total, mass = np.zeros(6), 0.0
+        for k, v in res.items():
+            pairs = [(a, b) for a, b in itertools.combinations(months, 2) if a in v and b in v]
+            if not pairs:
+                continue
+            flips = np.zeros(6)
+            for m1, m2 in pairs:
+                bill = (1 - true_cut) * v[m2] / v[m1]
+                refs = ((nat[m1], nat[m2]), (rmean[reg[k], m1], rmean[reg[k], m2]), (v[m1], v[m2]))
+                for i, (r1, r2) in enumerate(refs):
+                    ratio = bill * r1 / r2
+                    flips[i] += (1 - ratio >= TARGET - 1e-12) != met
+                    share_met = np.searchsorted(dep, (1 - TARGET) / ratio, side="right") / dep.size
+                    flips[i + 3] += 1 - share_met if met else share_met
+            total += weight[k] * flips / len(pairs)
+            mass += weight[k]
+        out.append([f"{true_cut:.0%}", "met" if met else "missed"]
+                   + [round(float(x), 1) for x in 100 * total / mass])
+    return out
+
+
+def weighted(res, reg):
+    path = pathlib.Path(__file__).resolve().parent / "ddp_customers_2022.csv"
+    cu = {r["icsc_code"]: r for r in csv.DictReader(open(path))}
+    sub = {k: v for k, v in res.items() if k[0] in cu}
+    assert len(sub) == len(cu), (len(sub), len(cu))
+    rows = []
+    for name, col in (("equal", None), ("total customers", "captive_customers_total_2022"),
+                      ("commercial customers", "commercial_2022")):
+        weight = {k: 1.0 if col is None else float(cu[k[0]][col]) for k in sub}
+        rows += [[name, len(sub)] + r for r in reversals(sub, reg, weight)]
+    with open(OUT / "target_verdicts_weighted.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["weighting", "n_utilities", "true_cut", "true_verdict"]
+                   + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")])
+        w.writerows(rows)
+    for r in rows:
+        print(r)
 
 
 def main():
@@ -61,6 +119,7 @@ def main():
         w.writerows(rows)
     for r in rows:
         print(r)
+    weighted(res, reg)
 
 
 if __name__ == "__main__":
