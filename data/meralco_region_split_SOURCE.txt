@@ -1,0 +1,24 @@
+Share of Manila Electric Company (Meralco) captive customers by administrative region
+(added for v1.9.0). Used by data/regional_methodB.py and data/target_verdicts.py in the
+customer-weighted analyses, so that Meralco customers outside the National Capital Region are
+compared with the mean rate of their own region, and Meralco is part of that regional mean.
+
+Why: data/du_region.csv assigns each utility to one region, and Meralco to NCR only. Its
+franchise (Republic Act No. 9209, 2003) covers Metro Manila, Bulacan, Cavite and Rizal, and
+certain cities, municipalities and barangays in Batangas, Laguna, Quezon and Pampanga.
+Bulacan and Pampanga are in Region III; Cavite, Rizal, Laguna, Quezon and Batangas in Region IV-A.
+
+Meralco does not publish its customer count by province or region (checked 10 December 2026:
+DOE 2023-2032 Distribution Development Plan, p. 24; Meralco SEC Form 17-Q, Q1 2026). The split
+is therefore estimated from household counts:
+  Meralco residential captive customers, 2022: 6,971,748 (DOE Distribution Development Plan, p. 24)
+  NCR households, 2020: 3.50 million (Philippine Statistics Authority, 2020 Census of Population
+    and Housing, highlights). Meralco is the only distribution utility in NCR.
+  Bulacan households, 2020: 920,608 (PSA 2020 CPH, as reported on Wikidata Q13755;
+    [VERIFY against the PSA Region III table]). Meralco serves all of Bulacan; the few
+    Pampanga barangays are ignored.
+  Region IV-A: the remainder.
+Base shares: NCR 0.502, Region 3 0.132, Region 4A 0.366.
+Sensitivity (ncr60): NCR 0.60, the remainder split in the same proportion.
+Limits: households are not customers; counts are from 2020 and 2022; the commercial-customer
+split is assumed equal to the residential one (the ncr60 case allows for a larger NCR share).

@@ -1,13 +1,49 @@
-weighting,within_utility_w_pct,mape_B_national,mape_B_regional,mape_C,share_in_single_utility_region_pct
-total customers,0,11.05,3.84,0.0,37.0
-total customers,5,11.12,5.12,2.5,37.0
-total customers,10,11.48,6.86,5.0,37.0
-total customers,15,12.54,8.91,7.5,37.0
-residential customers,0,11.05,3.86,0.0,37.4
-residential customers,5,11.12,5.14,2.5,37.4
-residential customers,10,11.48,6.88,5.0,37.4
-residential customers,15,12.57,8.93,7.5,37.4
-commercial customers,0,9.5,2.87,0.0,45.7
-commercial customers,5,9.58,4.39,2.5,45.7
-commercial customers,10,10.11,6.33,5.0,45.7
-commercial customers,15,11.45,8.5,7.5,45.7
+meralco_split,weighting,within_utility_w_pct,mape_B_national,mape_B_regional,mape_C,share_in_single_utility_region_pct
+ncr_only,equal,0,12.16,6.94,0.0,1.0
+ncr_only,equal,5,12.31,7.47,2.5,1.0
+ncr_only,equal,10,12.87,8.71,5.0,1.0
+ncr_only,equal,15,13.89,10.4,7.5,1.0
+ncr_only,total customers,0,11.05,3.84,0.0,37.0
+ncr_only,total customers,5,11.12,5.12,2.5,37.0
+ncr_only,total customers,10,11.48,6.86,5.0,37.0
+ncr_only,total customers,15,12.54,8.91,7.5,37.0
+ncr_only,residential customers,0,11.05,3.86,0.0,37.4
+ncr_only,residential customers,5,11.12,5.14,2.5,37.4
+ncr_only,residential customers,10,11.48,6.88,5.0,37.4
+ncr_only,residential customers,15,12.57,8.93,7.5,37.4
+ncr_only,commercial customers,0,9.5,2.87,0.0,45.7
+ncr_only,commercial customers,5,9.58,4.39,2.5,45.7
+ncr_only,commercial customers,10,10.11,6.33,5.0,45.7
+ncr_only,commercial customers,15,11.45,8.5,7.5,45.7
+base,equal,0,12.16,7.06,0.0,0.5
+base,equal,5,12.31,7.56,2.5,0.5
+base,equal,10,12.87,8.8,5.0,0.5
+base,equal,15,13.89,10.48,7.5,0.5
+base,total customers,0,11.05,6.2,0.0,18.6
+base,total customers,5,11.12,6.96,2.5,18.6
+base,total customers,10,11.48,8.28,5.0,18.6
+base,total customers,15,12.54,10.06,7.5,18.6
+base,residential customers,0,11.05,6.25,0.0,18.8
+base,residential customers,5,11.12,7.0,2.5,18.8
+base,residential customers,10,11.48,8.31,5.0,18.8
+base,residential customers,15,12.57,10.08,7.5,18.8
+base,commercial customers,0,9.5,4.86,0.0,22.9
+base,commercial customers,5,9.58,5.82,2.5,22.9
+base,commercial customers,10,10.11,7.44,5.0,22.9
+base,commercial customers,15,11.45,9.39,7.5,22.9
+ncr60,equal,0,12.16,7.03,0.0,0.6
+ncr60,equal,5,12.31,7.54,2.5,0.6
+ncr60,equal,10,12.87,8.78,5.0,0.6
+ncr60,equal,15,13.89,10.47,7.5,0.6
+ncr60,total customers,0,11.05,5.97,0.0,22.2
+ncr60,total customers,5,11.12,6.83,2.5,22.2
+ncr60,total customers,10,11.48,8.19,5.0,22.2
+ncr60,total customers,15,12.54,9.98,7.5,22.2
+ncr60,residential customers,0,11.05,6.02,0.0,22.4
+ncr60,residential customers,5,11.12,6.87,2.5,22.4
+ncr60,residential customers,10,11.48,8.22,5.0,22.4
+ncr60,residential customers,15,12.57,10.01,7.5,22.4
+ncr60,commercial customers,0,9.5,4.68,0.0,27.4
+ncr60,commercial customers,5,9.58,5.71,2.5,27.4
+ncr60,commercial customers,10,10.11,7.36,5.0,27.4
+ncr60,commercial customers,15,11.45,9.33,7.5,27.4

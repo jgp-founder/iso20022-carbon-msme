@@ -1,0 +1,7 @@
+scenario,region,share
+base,NCR,0.502
+base,Region 3,0.132
+base,Region 4A,0.366
+ncr60,NCR,0.6
+ncr60,Region 3,0.106
+ncr60,Region 4A,0.294

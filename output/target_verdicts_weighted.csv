@@ -1,7 +1,19 @@
-weighting,n_utilities,true_cut,true_verdict,reversed_national_w0_pct,reversed_regional_w0_pct,reversed_utility_w0_pct,reversed_national_w5_pct,reversed_regional_w5_pct,reversed_utility_w5_pct
-equal,101,20%,met,26.7,20.4,0.0,28.3,23.7,7.8
-equal,101,10%,missed,30.3,26.1,0.0,32.5,28.8,9.2
-total customers,101,20%,met,20.1,12.4,0.0,23.2,17.5,7.8
-total customers,101,10%,missed,19.5,15.0,0.0,25.9,20.5,9.2
-commercial customers,101,20%,met,17.9,10.4,0.0,21.4,15.9,7.8
-commercial customers,101,10%,missed,15.6,11.8,0.0,24.1,18.3,9.2
+meralco_split,weighting,n_utilities,true_cut,true_verdict,reversed_national_w0_pct,reversed_regional_w0_pct,reversed_utility_w0_pct,reversed_national_w5_pct,reversed_regional_w5_pct,reversed_utility_w5_pct
+ncr_only,equal,101,20%,met,26.7,20.4,0.0,28.3,23.7,7.8
+ncr_only,equal,101,10%,missed,30.3,26.1,0.0,32.5,28.8,9.2
+ncr_only,total customers,101,20%,met,20.1,12.4,0.0,23.2,17.5,7.8
+ncr_only,total customers,101,10%,missed,19.5,15.0,0.0,25.9,20.5,9.2
+ncr_only,commercial customers,101,20%,met,17.9,10.4,0.0,21.4,15.9,7.8
+ncr_only,commercial customers,101,10%,missed,15.6,11.8,0.0,24.1,18.3,9.2
+base,equal,101,20%,met,26.7,20.4,0.0,28.3,23.7,7.8
+base,equal,101,10%,missed,30.3,26.2,0.0,32.5,28.9,9.2
+base,total customers,101,20%,met,20.1,13.5,0.0,23.2,18.3,7.8
+base,total customers,101,10%,missed,19.5,16.0,0.0,25.9,21.5,9.2
+base,commercial customers,101,20%,met,17.9,11.2,0.0,21.4,16.5,7.8
+base,commercial customers,101,10%,missed,15.6,12.8,0.0,24.1,19.2,9.2
+ncr60,equal,101,20%,met,26.7,20.4,0.0,28.3,23.7,7.8
+ncr60,equal,101,10%,missed,30.3,26.2,0.0,32.5,28.9,9.2
+ncr60,total customers,101,20%,met,20.1,13.4,0.0,23.2,18.3,7.8
+ncr60,total customers,101,10%,missed,19.5,15.9,0.0,25.9,21.4,9.2
+ncr60,commercial customers,101,20%,met,17.9,11.1,0.0,21.4,16.5,7.8
+ncr60,commercial customers,101,10%,missed,15.6,13.0,0.0,24.1,19.2,9.2

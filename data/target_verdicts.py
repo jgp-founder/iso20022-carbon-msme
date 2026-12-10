@@ -11,13 +11,16 @@ Input (local only): data/icsc_rates/Rates_per_Costumer_Class_Per_DU_Per_Region.x
 Output: output/target_verdicts.csv (equal weight per utility and month pair, all on-grid utilities)
         output/target_verdicts_weighted.csv (101 utilities with 2022 captive customer counts; each
         utility's month pairs are averaged, then utilities are weighted equally or by customers,
-        and the national and regional means use the same weights)
+        and the national and regional means use the same weights; Meralco's customers are split
+        across NCR, Region 3 and Region 4A per data/meralco_region_split.csv, with 'ncr_only'
+        kept for comparison with v1.8.0)
 Usage: python data/target_verdicts.py
 """
 import csv, itertools, pathlib
 import numpy as np
 import openpyxl
 from icsc_rate_checks import load, SRC, OUT
+from regional_methodB import meralco_splits
 
 TARGET, W = 0.15, 0.05
 
@@ -69,13 +72,20 @@ def weighted(res, reg):
     sub = {k: v for k, v in res.items() if k[0] in cu}
     assert len(sub) == len(cu), (len(sub), len(cu))
     rows = []
-    for name, col in (("equal", None), ("total customers", "captive_customers_total_2022"),
-                      ("commercial customers", "commercial_2022")):
-        weight = {k: 1.0 if col is None else float(cu[k[0]][col]) for k in sub}
-        rows += [[name, len(sub)] + r for r in reversals(sub, reg, weight)]
+    for split_name, split in meralco_splits().items():
+        # Meralco becomes one unit per region it serves (same rates), so it enters each of those
+        # regional means and its customers are compared with their own region's mean.
+        units, ureg, base = {}, {}, {}
+        for k, v in sub.items():
+            for g, s in (split.items() if k[0] == "MERALCO" else [(reg[k], 1.0)]):
+                units[k + (g,)], ureg[k + (g,)], base[k + (g,)] = v, g, (k, s)
+        for name, col in (("equal", None), ("total customers", "captive_customers_total_2022"),
+                          ("commercial customers", "commercial_2022")):
+            weight = {u: s * (1.0 if col is None else float(cu[k[0]][col])) for u, (k, s) in base.items()}
+            rows += [[split_name, name, len(sub)] + r for r in reversals(units, ureg, weight)]
     with open(OUT / "target_verdicts_weighted.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["weighting", "n_utilities", "true_cut", "true_verdict"]
+        w.writerow(["meralco_split", "weighting", "n_utilities", "true_cut", "true_verdict"]
                    + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")])
         w.writerows(rows)
     for r in rows:
