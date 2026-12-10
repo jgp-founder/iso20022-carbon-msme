@@ -1,9 +1,9 @@
 {
   "title": "iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'",
   "upload_type": "software",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "license": "MIT",
-  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.8.0 adds customer-weighted versions of the regional-rate comparison and of the energy-reduction target test.",
+  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.9.0 splits Manila Electric Company customers across the three regions its franchise covers in the customer-weighted checks, and adds utility-level bootstrap intervals to the energy-reduction target test.",
   "creators": [
     {
       "name": "Pardiñas, John Goyena",

@@ -1,3 +1,3 @@
-true_cut,true_verdict,n_utilities,n_utility_month_pairs,reversed_national_w0_pct,reversed_regional_w0_pct,reversed_utility_w0_pct,reversed_national_w5_pct,reversed_regional_w5_pct,reversed_utility_w5_pct
-20%,met,120,4882,27.1,20.2,0.0,28.8,23.4,7.8
-10%,missed,120,4882,29.3,25.6,0.0,31.5,28.4,9.2
+true_cut,true_verdict,n_utilities,n_utility_month_pairs,reversed_national_w0_pct,reversed_regional_w0_pct,reversed_utility_w0_pct,reversed_national_w5_pct,reversed_regional_w5_pct,reversed_utility_w5_pct,reversed_national_w0_pct_lo95,reversed_regional_w0_pct_lo95,reversed_utility_w0_pct_lo95,reversed_national_w5_pct_lo95,reversed_regional_w5_pct_lo95,reversed_utility_w5_pct_lo95,reversed_national_w0_pct_hi95,reversed_regional_w0_pct_hi95,reversed_utility_w0_pct_hi95,reversed_national_w5_pct_hi95,reversed_regional_w5_pct_hi95,reversed_utility_w5_pct_hi95
+20%,met,115,4882,27.1,20.2,0.0,28.8,23.4,7.8,23.4,16.6,0.0,25.5,20.2,7.8,30.7,24.0,0.0,32.0,26.9,7.8
+10%,missed,115,4882,29.3,25.6,0.0,31.5,28.4,9.2,25.9,22.4,0.0,28.4,25.6,9.2,32.4,29.0,0.0,34.5,31.4,9.2

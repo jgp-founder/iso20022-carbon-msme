@@ -14,6 +14,10 @@ Output: output/target_verdicts.csv (equal weight per utility and month pair, all
         and the national and regional means use the same weights; Meralco's customers are split
         across NCR, Region 3 and Region 4A per data/meralco_region_split.csv, with 'ncr_only'
         kept for comparison with v1.8.0)
+Both outputs add 95% percentile intervals from a utility-level bootstrap (2,000 resamples of
+utilities with replacement, seed 20261210; reference means held at their full-sample values).
+The utilities are a near-census, so the intervals show how much each share depends on which
+utilities are present, not sampling error in the usual sense.
 Usage: python data/target_verdicts.py
 """
 import csv, itertools, pathlib
@@ -23,6 +27,21 @@ from icsc_rate_checks import load, SRC, OUT
 from regional_methodB import meralco_splits
 
 TARGET, W = 0.15, 0.05
+B, SEED = 2000, 20261210
+
+
+def boot_ci(groups, values, weights):
+    """95% percentile interval of sum(w*v)/sum(w), resampling groups (utilities) with replacement.
+    values: (n_items, k); weights: (n_items,); groups: (n_items,) integer group ids."""
+    rng = np.random.default_rng(SEED)
+    ids = np.unique(groups)
+    idx = {g: np.flatnonzero(groups == g) for g in ids}
+    wv = np.array([(weights[idx[g], None] * values[idx[g]]).sum(0) for g in ids])
+    ww = np.array([weights[idx[g]].sum() for g in ids])
+    draws = rng.integers(0, len(ids), size=(B, len(ids)))
+    est = wv[draws].sum(1) / ww[draws].sum(1)[:, None]
+    lo, hi = np.percentile(100 * est, [2.5, 97.5], axis=0)
+    return [round(float(x), 1) for x in lo], [round(float(x), 1) for x in hi]
 
 
 def regions(ws):
@@ -30,7 +49,7 @@ def regions(ws):
             if r[0] and r[1] == "ONGRID"}
 
 
-def reversals(res, reg, weight):
+def reversals(res, reg, weight, group=lambda k: k[:2]):
     """Shares of verdicts reversed when utilities and reference means carry the given weights."""
     months = [(2026, m) for m in range(1, 11)]
 
@@ -46,6 +65,7 @@ def reversals(res, reg, weight):
     for true_cut in (0.20, 0.10):
         met = true_cut >= TARGET
         total, mass = np.zeros(6), 0.0
+        gv, gw, gg = [], [], []
         for k, v in res.items():
             pairs = [(a, b) for a, b in itertools.combinations(months, 2) if a in v and b in v]
             if not pairs:
@@ -61,8 +81,11 @@ def reversals(res, reg, weight):
                     flips[i + 3] += 1 - share_met if met else share_met
             total += weight[k] * flips / len(pairs)
             mass += weight[k]
+            gv.append(flips / len(pairs)); gw.append(weight[k]); gg.append(group(k))
+        names = sorted(set(gg)); gid = np.array([names.index(g) for g in gg])
+        lo, hi = boot_ci(gid, np.array(gv), np.array(gw))
         out.append([f"{true_cut:.0%}", "met" if met else "missed"]
-                   + [round(float(x), 1) for x in 100 * total / mass])
+                   + [round(float(x), 1) for x in 100 * total / mass] + lo + hi)
     return out
 
 
@@ -86,7 +109,7 @@ def weighted(res, reg):
     with open(OUT / "target_verdicts_weighted.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["meralco_split", "weighting", "n_utilities", "true_cut", "true_verdict"]
-                   + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")])
+                   + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")] + [f"reversed_{n}_w{w_}_pct_{b}" for b in ("lo95", "hi95") for w_ in (0, 5) for n in ("national", "regional", "utility")])
         w.writerows(rows)
     for r in rows:
         print(r)
@@ -107,11 +130,13 @@ def main():
     for true_cut in (0.20, 0.10):
         met = true_cut >= TARGET
         flips = {(name, w): [] for w in (0, 5) for name in ("national", "regional", "utility")}
+        grp = []
         for k, v in res.items():
             for m1, m2 in itertools.combinations(months, 2):
                 if m1 not in v or m2 not in v:
                     continue
                 bill = (1 - true_cut) * v[m2] / v[m1]       # later bill / earlier bill
+                grp.append(k)
                 for name, r1, r2 in (("national", nat[m1], nat[m2]),
                                      ("regional", rmean[reg[k], m1], rmean[reg[k], m2]),
                                      ("utility", v[m1], v[m2])):
@@ -120,12 +145,15 @@ def main():
                     share_met = np.searchsorted(dep, (1 - TARGET) / ratio, side="right") / dep.size
                     flips[name, 5].append(1 - share_met if met else share_met)
         n = len(flips["national", 0])
-        rows.append([f"{true_cut:.0%}", "met" if met else "missed", len(res), n]
-                    + [round(float(np.mean(x)) * 100, 1) for x in flips.values()])
+        names = sorted(set(grp)); gid = np.array([names.index(g) for g in grp])
+        vals = np.array([np.asarray(x, dtype=float) for x in flips.values()]).T
+        lo, hi = boot_ci(gid, vals, np.ones(n))
+        rows.append([f"{true_cut:.0%}", "met" if met else "missed", len(names), n]
+                    + [round(float(np.mean(x)) * 100, 1) for x in flips.values()] + lo + hi)
     with open(OUT / "target_verdicts.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["true_cut", "true_verdict", "n_utilities", "n_utility_month_pairs"]
-                   + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")])
+                   + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")] + [f"reversed_{n}_w{w_}_pct_{b}" for b in ("lo95", "hi95") for w_ in (0, 5) for n in ("national", "regional", "utility")])
         w.writerows(rows)
     for r in rows:
         print(r)
