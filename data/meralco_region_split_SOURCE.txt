@@ -12,11 +12,16 @@ Meralco does not publish its customer count by province or region (checked 10 De
 DOE 2023-2032 Distribution Development Plan, p. 24; Meralco SEC Form 17-Q, Q1 2026). The split
 is therefore estimated from household counts:
   Meralco residential captive customers, 2022: 6,971,748 (DOE Distribution Development Plan, p. 24)
-  NCR households, 2020: 3.50 million (Philippine Statistics Authority, 2020 Census of Population
-    and Housing, highlights). Meralco is the only distribution utility in NCR.
-  Bulacan households, 2020: 920,608 (PSA 2020 CPH, as reported on Wikidata Q13755;
-    [VERIFY against the PSA Region III table]). Meralco serves all of Bulacan; the few
-    Pampanga barangays are ignored.
+  NCR households, 2020: 3,499,652. Meralco is the only distribution utility in NCR.
+  Bulacan households, 2020: 920,608. Meralco serves all of Bulacan; the few Pampanga
+    barangays are ignored.
+  Both from Philippine Statistics Authority, "Household Population, Number of Households, and
+    Average Household Size of the Philippines (2020 Census of Population and Housing)",
+    release of 23 March 2022 (Reference No. 2022-111), Table 1. Checked 10 December 2026
+    against the workbook attached to the release page (Internet Archive snapshot of
+    6 December 2026, https://web.archive.org/web/20261206223606/https://psa.gov.ph/content/
+    household-population-number-households-and-average-household-size-philippines-2020-census;
+    the live page blocks automated access).
   Region IV-A: the remainder.
 Base shares: NCR 0.502, Region 3 0.132, Region 4A 0.366.
 Sensitivity (ncr60): NCR 0.60, the remainder split in the same proportion.
