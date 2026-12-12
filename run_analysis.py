@@ -46,6 +46,8 @@ plt.rcParams.update({
     "legend.fontsize": 10,
     "figure.titlesize": 10,
     "mathtext.fontset": "stix",   # Times-style italics for p and q
+    "ps.fonttype": 42,            # embed TrueType (Type 42) fonts in EPS, not Type 3
+    "pdf.fonttype": 42,
 })
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -407,6 +409,7 @@ def main():
     analytical_check(P)
     borrower_year(P)
     portfolio(P)
+    portfolio_correlation(P)
     miscoding(P)
     fuel_by_area(P)
 
@@ -825,6 +828,58 @@ def portfolio(P, n_borrowers=5000, months=12):
     df.to_csv(os.path.join(OUT, "portfolio_attributed.csv"), index=False)
     print(f"\nFinanced (attributed) electricity emissions, {n_borrowers} borrowers, p = q = 100%:\n",
           df.set_index(["within_utility_variation", "method"]).to_string())
+
+
+def portfolio_correlation(P, n_borrowers=5000, months=12, sigma_level=0.5,
+                          rhos=(0.0, -0.2, -0.4, -0.6)):
+    """Sensitivity (added in v1.10.0): does the accurate portfolio total in portfolio() survive
+    when larger consumers sit at lower-rate utilities? Same utilities, monthly draws, departures
+    and attribution factors as portfolio(), plus a borrower-level consumption scale
+    exp(sigma_level * s - sigma_level**2 / 2), where s = rho * z + sqrt(1 - rho**2) * eps,
+    z is the standardized log rate of the borrower's utility and eps is N(0, 1).
+    rho < 0 means larger consumers face lower rates. rho and sigma_level are ASSUMPTIONS."""
+    e = P["electricity"]
+    pf = P.get("portfolio", {})
+    rng = np.random.default_rng(P["seed"] + 7)
+    du_ids, du_t = du_table(P)
+    avg = public_averages(P)
+    w = e.get("within_du_tariff_variation", 0.0)
+    u = rng.integers(0, len(du_t), n_borrowers)
+    kwh = rng.lognormal(np.log(e["median_kwh_per_payment"]), e["kwh_lognormal_sigma"],
+                        (n_borrowers, months))
+    dev_transient = rng.uniform(1 - w, 1 + w, (n_borrowers, months))
+    dev_persistent = np.repeat(rng.uniform(1 - w, 1 + w, (n_borrowers, 1)), months, 1)
+    rng2 = np.random.default_rng(P["seed"] + 11)
+    af = rng2.lognormal(0.0, pf.get("attribution_lognormal_sigma", 1.0), n_borrowers)
+    af = np.minimum(af / af.mean() * pf.get("attribution_mean", 0.3), 1.0)
+    eps = np.random.default_rng(P["seed"] + 13).standard_normal(n_borrowers)
+    lr = np.log(du_t[u])
+    z = (lr - lr.mean()) / lr.std()
+    published = du_t[u][:, None]
+    rows = []
+    for rho in rhos:
+        s = rho * z + np.sqrt(1 - rho ** 2) * eps
+        scale = np.exp(sigma_level * s - sigma_level ** 2 / 2)[:, None]
+        k = kwh * scale
+        for label, dev in [("transient (redrawn monthly)", dev_transient),
+                           ("persistent (fixed per borrower)", dev_persistent)]:
+            amt = k * published * dev
+            true_y = (k * avg["ef_grid"]).sum(1)
+            est = {"A_spend_only": (amt * avg["k_blind"]).sum(1),
+                   "B_purpose_code": (amt * avg["k_elec"]).sum(1),
+                   "C_code_plus_creditor": (amt / published * avg["ef_grid"]).sum(1)}
+            for m, x in est.items():
+                err = (x - true_y) / true_y
+                rows.append({"rho_consumption_rate": rho, "sigma_level": sigma_level,
+                             "within_utility_variation": label, "method": m,
+                             "realized_corr_logkwh_lograte": round(float(np.corrcoef(np.log(k.sum(1)), lr)[0, 1]), 3),
+                             "borrower_year_mape_pct": round(100 * np.mean(np.abs(err)), 2),
+                             "portfolio_attributed_total_error_pct":
+                                 round(100 * (np.sum(af * x) / np.sum(af * true_y) - 1), 2)})
+    df = pd.DataFrame(rows)
+    df.to_csv(os.path.join(OUT, "portfolio_correlation.csv"), index=False)
+    print("\nPortfolio total error when consumption is correlated with the utility rate:\n",
+          df.set_index(["rho_consumption_rate", "within_utility_variation", "method"]).to_string())
 
 
 def print_summary(res, avg):

@@ -14,6 +14,8 @@ Output: output/target_verdicts.csv (equal weight per utility and month pair, all
         and the national and regional means use the same weights; Meralco's customers are split
         across NCR, Region 3 and Region 4A per data/meralco_region_split.csv, with 'ncr_only'
         kept for comparison with v1.8.0)
+        output/target_verdicts_margin.csv (added in v1.10.0: reversal shares when the true cut lies
+        1 to 10 points above or below the target; equal weights, all on-grid utilities, no bootstrap)
 Both outputs add 95% percentile intervals from a utility-level bootstrap (2,000 resamples of
 utilities with replacement, seed 20261210; reference means held at their full-sample values).
 The utilities are a near-census, so the intervals show how much each share depends on which
@@ -157,7 +159,39 @@ def main():
         w.writerows(rows)
     for r in rows:
         print(r)
+    margin_curve(res, reg, nat, rmean, months, dep)
     weighted(res, reg)
+
+
+def margin_curve(res, reg, nat, rmean, months, dep, distances=range(1, 11)):
+    """Reversal share as a function of the distance between the true cut and the 15% target.
+    For each distance d (percentage points), the true cut is 15+d (target met) or 15-d (missed).
+    Equal weight per utility and month pair, all on-grid utilities, as in target_verdicts.csv."""
+    rows = []
+    for d in distances:
+        for true_cut, met in ((TARGET + d / 100, True), (TARGET - d / 100, False)):
+            flips = {(name, w): [] for w in (0, 5) for name in ("national", "regional", "utility")}
+            for k, v in res.items():
+                for m1, m2 in itertools.combinations(months, 2):
+                    if m1 not in v or m2 not in v:
+                        continue
+                    bill = (1 - true_cut) * v[m2] / v[m1]
+                    for name, r1, r2 in (("national", nat[m1], nat[m2]),
+                                         ("regional", rmean[reg[k], m1], rmean[reg[k], m2]),
+                                         ("utility", v[m1], v[m2])):
+                        ratio = bill * r1 / r2
+                        flips[name, 0].append((1 - ratio >= TARGET - 1e-12) != met)
+                        share_met = np.searchsorted(dep, (1 - TARGET) / ratio, side="right") / dep.size
+                        flips[name, 5].append(1 - share_met if met else share_met)
+            rows.append([d, f"{true_cut:.0%}", "met" if met else "missed", len(flips["national", 0])]
+                        + [round(float(np.mean(x)) * 100, 1) for x in flips.values()])
+    with open(OUT / "target_verdicts_margin.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["distance_pts", "true_cut", "true_verdict", "n_utility_month_pairs"]
+                   + [f"reversed_{n}_w{w_}_pct" for w_ in (0, 5) for n in ("national", "regional", "utility")])
+        w.writerows(rows)
+    for r in rows:
+        print(r)
 
 
 if __name__ == "__main__":

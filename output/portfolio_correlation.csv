@@ -1,0 +1,25 @@
+rho_consumption_rate,sigma_level,within_utility_variation,method,realized_corr_logkwh_lograte,borrower_year_mape_pct,portfolio_attributed_total_error_pct
+0.0,0.5,transient (redrawn monthly),A_spend_only,-0.012,17.18,-15.38
+0.0,0.5,transient (redrawn monthly),B_purpose_code,-0.012,12.24,-0.32
+0.0,0.5,transient (redrawn monthly),C_code_plus_creditor,-0.012,0.74,0.0
+0.0,0.5,persistent (fixed per borrower),A_spend_only,-0.012,17.27,-15.32
+0.0,0.5,persistent (fixed per borrower),B_purpose_code,-0.012,12.4,-0.25
+0.0,0.5,persistent (fixed per borrower),C_code_plus_creditor,-0.012,2.48,0.07
+-0.2,0.5,transient (redrawn monthly),A_spend_only,-0.203,17.18,-16.7
+-0.2,0.5,transient (redrawn monthly),B_purpose_code,-0.203,12.24,-1.87
+-0.2,0.5,transient (redrawn monthly),C_code_plus_creditor,-0.203,0.74,0.0
+-0.2,0.5,persistent (fixed per borrower),A_spend_only,-0.203,17.27,-16.64
+-0.2,0.5,persistent (fixed per borrower),B_purpose_code,-0.203,12.4,-1.81
+-0.2,0.5,persistent (fixed per borrower),C_code_plus_creditor,-0.203,2.48,0.06
+-0.4,0.5,transient (redrawn monthly),A_spend_only,-0.394,17.18,-18.16
+-0.4,0.5,transient (redrawn monthly),B_purpose_code,-0.394,12.24,-3.59
+-0.4,0.5,transient (redrawn monthly),C_code_plus_creditor,-0.394,0.74,0.0
+-0.4,0.5,persistent (fixed per borrower),A_spend_only,-0.394,17.27,-18.11
+-0.4,0.5,persistent (fixed per borrower),B_purpose_code,-0.394,12.4,-3.53
+-0.4,0.5,persistent (fixed per borrower),C_code_plus_creditor,-0.394,2.48,0.06
+-0.6,0.5,transient (redrawn monthly),A_spend_only,-0.583,17.18,-19.88
+-0.6,0.5,transient (redrawn monthly),B_purpose_code,-0.583,12.24,-5.62
+-0.6,0.5,transient (redrawn monthly),C_code_plus_creditor,-0.583,0.74,0.0
+-0.6,0.5,persistent (fixed per borrower),A_spend_only,-0.583,17.27,-19.83
+-0.6,0.5,persistent (fixed per borrower),B_purpose_code,-0.583,12.4,-5.56
+-0.6,0.5,persistent (fixed per borrower),C_code_plus_creditor,-0.583,2.48,0.07
