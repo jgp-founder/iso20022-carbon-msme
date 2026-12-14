@@ -75,6 +75,11 @@ def main() -> None:
     else:
         print("Note: data/uci_load/LD2011_2014.txt not present; skipping the measured-load check.")
 
+    if (ROOT / "data" / "billers" / "bpi.html").exists():
+        commands.append(([sys.executable, "-I", str(ROOT / "data/biller_coverage.py")], ROOT, "data/biller_coverage.py"))
+    else:
+        print("Note: saved biller pages not present in data/billers/; skipping the biller coverage check.")
+
     for cmd, workdir, rel in commands:
         print(f"\n>>> Running {rel} ...")
         subprocess.run(cmd, check=True, cwd=workdir)

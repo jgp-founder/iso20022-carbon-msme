@@ -1,0 +1,20 @@
+Public bill-payment biller lists, saved 14 December 2026 to data/billers/ (third-party pages, not redistributed).
+- BPI (bank): https://www.bpi.com.ph/personal/bank/digital-banking/payments/pay-bills/list-of-billers
+- Metrobank (bank): https://www.metrobank.com.ph/articles/bills  (article page; may show only part of its billers)
+- EastWest (bank): https://www.eastwestbanker.com/ewbillers  (may be partial)
+- ECPay (aggregator): https://www.ecpay.com.ph/ecpartners/ecbills  (pages 1-19)
+- Cebuana Lhuillier (outlet): https://cebuanacares.zendesk.com/hc/en-us/articles/52737663836057-Bills-Payment-in-Cebuana-Lhuillier
+- BDO Unibank (bank): online biller list PDF dated 30 April 2026, downloaded in a browser,
+  https://www.bdo.com.ph/content/dam/bdounibank/en-ph/cbg-digital-marketing/digital/pay-bills/biller-list/BDOOnline_Web_Biller_List_04_30_2026.pdf
+  Text extracted with: pdftotext -layout <pdf> data/billers/bdo.txt
+- Maya (e-wallet): "Electric Utility" biller list in the Maya app, captured by the author as 13 screenshots on
+  14 December 2026; biller names only, saved as data/billers/maya_app.txt. The author confirmed that the captured list is
+  complete. It replaces three undated web pages used at first
+  (maya.ph/bills-payment and two others), which named no utility that the app list does not.
+- GCash (e-wallet): "Electric Utilities" biller list in the GCash app, captured by the author as screenshots on
+  14 December 2026 (16 distinct images, continuous from ABRECO to ZANECO); biller names only, saved as
+  data/billers/gcash_app.txt.
+- Bayad (aggregator): electricity biller menu at https://www.online.bayad.com/dashboard (sign-in required),
+  copied by the author on 14 December 2026; biller names only, saved as data/billers/bayad.txt
+Not obtained: GCash Pera Outlet list (request refused, HTTP 403).
+A utility absent from these lists may still be payable through them; the counts are lower bounds.
