@@ -764,6 +764,8 @@ def borrower_year(P, n_borrowers=5000, months=12):
                         (n_borrowers, months))
     dev_transient = rng.uniform(1 - w, 1 + w, (n_borrowers, months))
     dev_persistent = np.repeat(rng.uniform(1 - w, 1 + w, (n_borrowers, 1)), months, 1)
+    reg = regional_rates(P)
+    reg_t = np.array([reg[i] for i in du_ids])
     rows = []
     for label, dev in [("transient (redrawn monthly)", dev_transient),
                        ("persistent (fixed per borrower)", dev_persistent)]:
@@ -771,6 +773,7 @@ def borrower_year(P, n_borrowers=5000, months=12):
         amt = kwh * published * dev
         true_m = kwh * avg["ef_grid"]
         est = {"B_purpose_code": amt * avg["k_elec"],
+               "Breg_code_plus_region": amt / reg_t[u][:, None] * avg["ef_grid"],
                "C_code_plus_creditor": amt / published * avg["ef_grid"]}
         for m, x in est.items():
             pay = np.mean(np.abs(x - true_m) / true_m) * 100
@@ -807,6 +810,8 @@ def portfolio(P, n_borrowers=5000, months=12):
     rng2 = np.random.default_rng(P["seed"] + 11)
     af = rng2.lognormal(0.0, pf.get("attribution_lognormal_sigma", 1.0), n_borrowers)
     af = np.minimum(af / af.mean() * pf.get("attribution_mean", 0.3), 1.0)
+    reg = regional_rates(P)
+    reg_t = np.array([reg[i] for i in du_ids])
     rows = []
     for label, dev in [("transient (redrawn monthly)", dev_transient),
                        ("persistent (fixed per borrower)", dev_persistent)]:
@@ -815,6 +820,7 @@ def portfolio(P, n_borrowers=5000, months=12):
         true_y = (kwh * avg["ef_grid"]).sum(1)
         est = {"A_spend_only": (amt * avg["k_blind"]).sum(1),
                "B_purpose_code": (amt * avg["k_elec"]).sum(1),
+               "Breg_code_plus_region": (amt / reg_t[u][:, None] * avg["ef_grid"]).sum(1),
                "C_code_plus_creditor": (amt / published * avg["ef_grid"]).sum(1)}
         for m, x in est.items():
             err = (x - true_y) / true_y
