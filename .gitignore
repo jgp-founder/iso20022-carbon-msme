@@ -21,3 +21,4 @@ references/
 .DS_Store
 Thumbs.db
 ~$*
+data/uci_load/

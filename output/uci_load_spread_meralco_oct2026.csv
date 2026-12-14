@@ -1,0 +1,6 @@
+year,class,clients,client_months,load_factor_p5,load_factor_median,load_factor_p95,class_median_rate,mape_month_pct,equivalent_uniform_w_pct,error_p5_pct,error_p95_pct,mape_client_year_pct
+2012,GP medium secondary,39,468,50.0,61.5,68.6,14.057,1.01,2.0,-1.2,2.6,0.68
+2013,GS-B,12,144,27.6,43.3,83.2,14.292,3.71,7.4,-7.5,8.0,2.54
+2013,GP medium secondary,114,1368,32.7,54.0,68.2,14.286,2.56,5.1,-2.6,8.2,2.26
+2014,GS-B,10,120,32.8,45.2,83.4,14.171,3.26,6.5,-6.7,4.8,2.9
+2014,GP medium secondary,129,1548,32.4,55.1,68.1,14.265,2.56,5.1,-2.5,8.4,2.32

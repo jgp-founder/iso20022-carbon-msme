@@ -1,9 +1,9 @@
 {
   "title": "iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'",
   "upload_type": "software",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "license": "MIT",
-  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.11.0 reports the tariff-implied spread over several load-factor ranges and adds the regional-mean method to the borrower-year and portfolio runs.",
+  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.12.0 adds the Meralco within-class spread computed on measured load profiles (UCI ElectricityLoadDiagrams20112014).",
   "creators": [
     {
       "name": "Pardiñas, John Goyena",

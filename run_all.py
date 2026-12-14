@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent
 ROOT_XSD = ROOT / "pacs.008.001.08.xsd"
 SCHEMA_XSD = ROOT / "schemas" / "pacs.008.001.08.xsd"
 EIA_XLSX = ROOT / "data" / "eia861" / "Sales_Ult_Cust_2025.xlsx"
+UCI_TXT = ROOT / "data" / "uci_load" / "LD2011_2014.txt"
 ICSC_XLSX = ROOT / "data" / "icsc_rates" / "Rates_per_Costumer_Class_Per_DU_Per_Region.xlsx"
 REF_ICSC_XLSX = (
     ROOT / "references" / "Utility Grid Master File" / "Rates per Costumer Class, Per DU, Per Region.xlsx"
@@ -65,6 +66,14 @@ def main() -> None:
         ))
     else:
         print("Note: data/eia861/Sales_Ult_Cust_2025.xlsx not present; skipping the US EIA-861 check.")
+
+    if UCI_TXT.exists():
+        commands.append((
+            [sys.executable, "-I", str(ROOT / "business_tariffs/uci_load_spread.py"), str(UCI_TXT)], ROOT,
+            "business_tariffs/uci_load_spread.py",
+        ))
+    else:
+        print("Note: data/uci_load/LD2011_2014.txt not present; skipping the measured-load check.")
 
     for cmd, workdir, rel in commands:
         print(f"\n>>> Running {rel} ...")
