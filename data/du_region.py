@@ -1,7 +1,7 @@
 """Region of each on-grid utility in data/presyo_oct2026_residential.csv (added after v1.5.0).
 
 Used by run_analysis.py for method B-reg (purpose code plus the payer's region).
-Regions come from ICSC's workbook of rates per customer class (local only). Each match is
+Regions come from the DOE workbook of rates per customer class (local only). Each match is
 checked against the workbook's October 2026 residential rate.
 Output: data/du_region.csv
 Usage: python data/du_region.py

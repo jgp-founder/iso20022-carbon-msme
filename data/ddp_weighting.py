@@ -1,6 +1,6 @@
 """Method B's expected electricity error when the 101 on-grid utilities are weighted by customers.
 
-Inputs: October 2026 residential rates from the ICSC master file (data/icsc_rates/, local only, read
+Inputs: October 2026 residential rates from the DOE rate workbook (data/icsc_rates/, local only, read
 through data/icsc_rate_checks.py) and customer counts from data/ddp_customers_2022.csv (DOE 2023-2032
 Distribution Development Plan, 2022 actuals).
 Output: output/weighted_methodB.csv

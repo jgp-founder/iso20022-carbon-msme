@@ -1,7 +1,7 @@
 """Commercial-rate base case for electricity, October 2026 (added after v1.3.0).
 
 Same estimators and assumptions as run_analysis.py (params.json), applied to the
-on-grid utilities that report BOTH a residential and a commercial rate in the ICSC
+on-grid utilities that report BOTH a residential and a commercial rate in the DOE
 rate workbook, so the two rate classes are compared on one identical sample.
 Expected errors are computed by numerical integration; a Monte Carlo draw checks them.
 

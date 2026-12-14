@@ -1,6 +1,6 @@
-"""Real-rate checks from the ICSC master file of rates per customer class (2018-2026).
+"""Real-rate checks from the DOE workbook of rates per customer class (2018-2026).
 
-Input (local only, not redistributed; download from ICSC PRESYO-PH):
+Input (local only, not redistributed; linked from https://doe.gov.ph/data-and-prices/electricity):
   data/icsc_rates/Rates_per_Costumer_Class_Per_DU_Per_Region.xlsx
 Outputs:
   output/icsc_methodB_by_month_2026.csv   Method B expected electricity error, Jan-Oct 2026

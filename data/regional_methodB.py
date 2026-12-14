@@ -3,7 +3,7 @@
 A bank knows where a payer is, so it can price a category-only payment (Method B) at the
 mean rate of the payer's region or island instead of the national mean. Same assumptions
 as run_analysis.py (params.json): every on-grid utility equally likely, payer rate uniform
-within +/-w of the utility rate. Utility rates are October 2026 ICSC rates.
+within +/-w of the utility rate. Utility rates are October 2026 rates from the DOE workbook.
 Reference = mean of the utility rates in the payer's region (or island), the payer's own
 utility included, as a registry built from the same table would do.
 Input (local only): data/icsc_rates/Rates_per_Costumer_Class_Per_DU_Per_Region.xlsx

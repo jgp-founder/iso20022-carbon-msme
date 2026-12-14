@@ -10,9 +10,9 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
      Meralco rate schedules (business_tariffs/table7.py)
   3. Real-rate monthly & commercial/residential checks (data/icsc_rate_checks.py) and
      2022 DOE Distribution Development Plan customer-weighted Method B check
-     (data/ddp_weighting.py), executed automatically when the local-only ICSC master
+     (data/ddp_weighting.py), executed automatically when the local-only DOE rate
      workbook is staged in data/icsc_rates/
-  4. Commercial-rate base case (data/commercial_basecase.py, needs the same ICSC
+  4. Commercial-rate base case (data/commercial_basecase.py, needs the same DOE
      workbook) and the US EIA-861 second-setting check (data/us_eia861_check.py, needs
      Sales_Ult_Cust_2025.xlsx staged in data/eia861/; see the README)
 """
@@ -56,7 +56,7 @@ def main() -> None:
             ("data/target_verdicts.py", ROOT),
         ])
     else:
-        print("Note: local ICSC workbook not present in data/icsc_rates/; skipping ICSC rate checks.")
+        print("Note: local DOE rate workbook not present in data/icsc_rates/; skipping DOE rate checks.")
 
     commands = [([sys.executable, str(ROOT / rel)], workdir, rel) for rel, workdir in steps]
     if EIA_XLSX.exists():
