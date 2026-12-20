@@ -1,9 +1,9 @@
 {
   "title": "iso20022-carbon-msme: Code and data for 'ISO 20022 payment metadata and borrower-level financed emissions: the error in payment-based energy estimates'",
   "upload_type": "software",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "license": "MIT",
-  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.13.0 adds the check of which on-grid utilities are named in public bill-payment biller lists (four banks, two e-wallets, two aggregators and one outlet network).",
+  "description": "Code, inputs and outputs for the scenario analysis of ISO 20022 payment metadata and borrower-level financed emissions. Version 1.14.0 adds the wrong-utility scenario, in which a share of creditor identifiers names the wrong utility, for Method C.",
   "creators": [
     {
       "name": "Pardiñas, John Goyena",

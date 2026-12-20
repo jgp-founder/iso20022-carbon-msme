@@ -1,0 +1,5 @@
+weighting,wrong_utility,payers_in_case,share_of_payers_pct,W_error_when_wrong_pct,signed_bias_when_wrong_pct,C_error_pct,B_national_pct,B_regional_pct,breakeven_vs_B_regional_pct,breakeven_vs_B_national_pct
+equal,any other utility,101,100.0,18.01,2.84,2.5,12.31,7.56,32.6,63.2
+equal,same region,100,99.0,12.45,1.65,2.5,12.31,7.56,50.8,98.6
+total customers,any other utility,101,100.0,18.35,7.23,2.5,11.12,6.96,28.1,54.4
+total customers,same region,100,63.0,10.91,0.13,2.5,11.12,6.96,53.1,102.5

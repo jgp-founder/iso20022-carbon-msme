@@ -10,8 +10,9 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
      Meralco rate schedules (business_tariffs/table7.py)
   3. Real-rate monthly & commercial/residential checks (data/icsc_rate_checks.py) and
      2022 DOE Distribution Development Plan customer-weighted Method B check
-     (data/ddp_weighting.py), executed automatically when the local-only DOE rate
-     workbook is staged in data/icsc_rates/
+     (data/ddp_weighting.py), regional references and the wrong-utility scenario
+     (data/regional_methodB.py, data/wrong_match.py), executed automatically when the
+     local-only DOE rate workbook is staged in data/icsc_rates/
   4. Commercial-rate base case (data/commercial_basecase.py, needs the same DOE
      workbook) and the US EIA-861 second-setting check (data/us_eia861_check.py, needs
      Sales_Ult_Cust_2025.xlsx staged in data/eia861/; see the README)
@@ -53,6 +54,7 @@ def main() -> None:
             ("data/ddp_weighting.py", ROOT),
             ("data/commercial_basecase.py", ROOT),
             ("data/regional_methodB.py", ROOT),
+            ("data/wrong_match.py", ROOT),
             ("data/target_verdicts.py", ROOT),
         ])
     else:
