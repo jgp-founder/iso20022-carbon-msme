@@ -15,6 +15,9 @@ identifiers:
     value: "10.5281/zenodo.24411217"
     description: "All versions (resolves to the latest)"
   - type: doi
+    value: "10.5281/zenodo.25440659"
+    description: "Version 1.14.0 (cite this for the journal manuscript)"
+  - type: doi
     value: "10.5281/zenodo.25176369"
     description: "Version 1.13.0"
   - type: doi
